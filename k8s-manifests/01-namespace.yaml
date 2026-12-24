@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: incident-app
+  labels:
+    app: flask-incident-api
+    environment: production
+
+    

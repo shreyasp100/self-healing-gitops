@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: flask-incident-monitor
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - incident-app
+  selector:
+    matchLabels:
+      app: flask-incident-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+
+      

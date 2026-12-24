@@ -1,0 +1,12 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: flask-incident-pdb
+  namespace: incident-app
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: flask-incident-api
+
+      
